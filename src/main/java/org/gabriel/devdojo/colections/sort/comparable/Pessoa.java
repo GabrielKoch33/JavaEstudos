@@ -64,16 +64,15 @@ public class Pessoa implements Comparable<Pessoa>{
     /*
      * Todas classe de tipo (Long, Double, String, Date, Integer...) implementa Comparable, dessa forma podemos deixar o código enxuto
      * Para tipo primitivos (não-wrappers), devemos converter em wrapper antes
+     if (id < p.getId()) return -1;         negativo if this < p
+     if (id.equals(p.getId())) return 0;    zero     if this == p
+     else return 1;                         positivo if this > p
      * */
     @Override
     public int compareTo(Pessoa p) {
-        // if (id < p.getId()) return -1;         negativo if this < p
-        // if (id.equals(p.getId())) return 0;    zero     if this == p
-        // else return 1;                         positivo if this > p
-
+        return Integer.compare(idade, p.getIdade());
         //return id.compareTo(p.getId());
         //return nome.compareTo(p.getNome());
-        return Integer.compare(idade, p.getIdade());
         //return Integer.valueOf(idade).compareTo(p.getIdade());
     }
 
