@@ -85,6 +85,7 @@ public class AulaIterator {
         while (itPessoas.hasNext()) {
             if(itPessoas.next().getIdade() < 18) {
                 itPessoas.remove();
+                // métodos .remove pertencem ao iterator e não deve ser substituído pelo remove da lista
             }
         }
         // ou
