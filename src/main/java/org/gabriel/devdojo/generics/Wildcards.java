@@ -3,19 +3,7 @@ package org.gabriel.devdojo.generics;
 import java.util.ArrayList;
 import java.util.List;
 
-class PetShop<T extends Animal> {
-    private T animal;
 
-    private List<T> animais;
-
-    public static <T> void darBanho(T animal) {
-        System.out.println("Dando banho em");
-    }
-
-    public static List<T> animaisNoPetShop(T animal) {
-
-    }
-}
 
 abstract class Animal {
     private String nome;
