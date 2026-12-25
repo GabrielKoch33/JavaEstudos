@@ -4,9 +4,9 @@ import java.util.Objects;
 
 public class Celular {
     private String nome;
-    private Long idSerial;
+    private int idSerial;
 
-    public Celular(Long idSerial, String nome) {
+    public Celular(int idSerial, String nome) {
         this.idSerial = idSerial;
         this.nome = nome;
     }
@@ -19,11 +19,11 @@ public class Celular {
         this.nome = nome;
     }
 
-    public Long getIdSerial() {
+    public int getIdSerial() {
         return idSerial;
     }
 
-    public void setIdSerial(Long idSerial) {
+    public void setIdSerial(int idSerial) {
         this.idSerial = idSerial;
     }
 
