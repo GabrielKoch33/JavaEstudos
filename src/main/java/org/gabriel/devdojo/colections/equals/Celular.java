@@ -60,7 +60,7 @@ public class Celular {
      * **/
     @Override
     public int hashCode() {
-        return idSerial == null ? Objects.hash(idSerial) : 0;
+        return idSerial == 0 ? Objects.hash(idSerial) : 0;
     }
     //a.equals(b) é true, então a.hashCode() == b.hashCode()
 }

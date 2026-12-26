@@ -2,9 +2,9 @@ package org.gabriel.devdojo.colections.equals;
 
 public class teste {
     public static void main(String[] args) {
-        Celular e1 = new Celular(21_414L, "Samsung");
-        Celular e2 = new Celular(21_421L, "Apple");
-        Celular e3 = new Celular(21_414L, "Samsung");
+        Celular e1 = new Celular(21, "Samsung");
+        Celular e2 = new Celular(21, "Apple");
+        Celular e3 = new Celular(21, "Samsung");
         Celular e4 = e2;
         Celular e5 = null;
 
