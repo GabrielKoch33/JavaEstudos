@@ -1,8 +1,6 @@
 package org.gabriel.devdojo.lambdas;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 // recebe T..., retorna bool
 @FunctionalInterface
@@ -28,6 +26,10 @@ interface mySupplier<T> {
     List<T> criaLista();
 }
 
+class ComparatorInt {
+    static Comparator<Integer> porNumero = Comparator.comparingInt(Integer::intValue);
+
+}
 /**
  * Lambdas: <br></br><br></br>
  * lambdas são utilizadas em conjunto com uma interface, a interface deve ter apenas um método abstrato, sendo ela uma interface funcional <br></br><br></br>
@@ -38,6 +40,16 @@ public class Teste {
 
     static void main() {
         List<String> lista = new ArrayList<>(Arrays.asList("Abacaxi","Melão","Pera", null ,"Banana", null, null,"Uva","Caju"));
+        List<Integer> listaInt = new ArrayList<>(Arrays.asList(1,2,4, null ,6, null, null,11,87));
+
+        lista.sort(Comparator.nullsFirst(Comparator.comparing(String::valueOf)));
+
+        myPredicate<String> predicate = s -> s.startsWith("A");
+        myConsumer          consumer  = s -> System.out.println(s);
+        myFunction<String, Integer> function = s -> s.length();
+        mySupplier<Integer> supplier  = () -> new ArrayList<>();
+
+
         percorreLista(lista, s -> s != null, s -> System.out.println(s), s ->  "[NULL]", () -> new ArrayList<>());
     }
 
