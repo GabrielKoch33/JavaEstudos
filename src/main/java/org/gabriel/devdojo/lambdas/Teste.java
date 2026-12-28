@@ -1,8 +1,10 @@
 package org.gabriel.devdojo.lambdas;
 
+import org.gabriel.devdojo.poo.classes.finalStaticModifiers.Anime;
+
 import java.util.*;
 
-// recebe T..., retorna bool
+// recebe T retorna bool
 @FunctionalInterface
 interface myPredicate<T> {
     boolean filter(T e);
@@ -14,7 +16,7 @@ interface myConsumer<T> {
     void print(T e);
 }
 
-// recebe T, retornar R
+// recebe T, retorna R
 @FunctionalInterface
 interface myFunction<T, R> {
      R convert(T e);
@@ -24,6 +26,12 @@ interface myFunction<T, R> {
 @FunctionalInterface
 interface mySupplier<T> {
     List<T> criaLista();
+}
+
+// recebe 2 T, retorna int
+@FunctionalInterface
+interface myComparator<T> {
+    int compararObjetos(T o1, T o2);
 }
 
 class ComparatorInt {
@@ -38,19 +46,34 @@ class ComparatorInt {
  * **/
 public class Teste {
 
+    /**
+     * A variável predicate guarda um objeto da interface myPredicate, encapsulando a lambda associada ao método abstrato da interface.<br></br><br></br>
+     * Assim, ao enviar a variável para o percorreLista(), acessamos o método abstrato filter() através do parâmetro 'p', o qual tem
+     * implementado dentro de si o corpo do método abstrato.<br></br>
+     * Basicamente ao associar uma lambda à uma variavel de uma FunctionalInterface, a lambda vira o corpo do método abstrato, então nesse caso está assim:
+     * <br></br>
+     * 'public boolean filter(String s) {
+     *      return s.startsWith("A");
+     *  }'
+     * **/
     static void main() {
-        List<String> lista = new ArrayList<>(Arrays.asList("Abacaxi","Melão","Pera", null ,"Banana", null, null,"Uva","Caju"));
-        List<Integer> listaInt = new ArrayList<>(Arrays.asList(1,2,4, null ,6, null, null,11,87));
-
-        lista.sort(Comparator.nullsFirst(Comparator.comparing(String::valueOf)));
-
         myPredicate<String> predicate = s -> s.startsWith("A");
-        myConsumer          consumer  = s -> System.out.println(s);
+        myConsumer<String>  consumer  = s -> System.out.println(s);
         myFunction<String, Integer> function = s -> s.length();
         mySupplier<Integer> supplier  = () -> new ArrayList<>();
+        myComparator<Anime> comparator = (a1, a2) -> Integer.compare(a1.getEpisodios(), a2.getEpisodios());
 
+        // methods references à metodos static podem ser feitos quando a lambda usa apenas um método em sua assinatura
+        Comparator<Anime> comparatorM_REF = Comparator.comparingInt(Anime::getEpisodios);
 
-        percorreLista(lista, s -> s != null, s -> System.out.println(s), s ->  "[NULL]", () -> new ArrayList<>());
+        List<String> listaString = new ArrayList<>(Arrays.asList("Abacaxi","Melão","Pera", null ,"Banana", null, null,"Uva","Caju"));
+        List<Integer> listaInt = new ArrayList<>(Arrays.asList(11,24,4, null ,6, null, null,131,87));
+
+        listaString.sort(Comparator.nullsFirst(Comparator.comparing(String::valueOf)));
+        listaInt.sort(Comparator.nullsFirst(ComparatorInt.porNumero));
+        System.out.println(listaInt);
+
+        percorreLista(listaString, s -> s != null, s -> System.out.println(s), s ->  "[NULL]", () -> new ArrayList<>());
     }
 
     // pior codigo do mundo

@@ -68,4 +68,20 @@ public class Anime {
     public String getNome() {
         return nome;
     }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public int getEpisodios() {
+        return episodios;
+    }
+
+    public int getIdadeIndicativa() {
+        return idadeIndicativa;
+    }
+
+    public static int[] getTemporadas() {
+        return temporadas;
+    }
 }
